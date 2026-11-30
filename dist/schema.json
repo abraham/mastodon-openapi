@@ -3,7 +3,7 @@
   "info": {
     "title": "Mastodon API",
     "version": "5.0.0",
-    "description": "Unofficial documentation for the Mastodon API. Generated with [mastodon-openapi](https://github.com/abraham/mastodon-openapi) from [55c6231](https://github.com/mastodon/documentation/commit/55c62319e6b9ca2b116385b18568411422c45e26). Targets [supported](https://github.com/mastodon/mastodon/security/policy#supported-versions) Mastodon versions.",
+    "description": "Unofficial documentation for the Mastodon API. Generated with [mastodon-openapi](https://github.com/abraham/mastodon-openapi) from [17a9c68](https://github.com/mastodon/documentation/commit/17a9c686632716106009b5b1e3e369d1055aaa03). Targets [supported](https://github.com/mastodon/mastodon/security/policy#supported-versions) Mastodon versions.",
     "contact": {
       "name": "Abraham Williams",
       "email": "hi@abrah.am"
@@ -35146,11 +35146,6 @@
             "description": "The scopes for the application. This is the registered `scopes` string split on whitespace.",
             "$ref": "#/components/schemas/OAuthScopes"
           },
-          "vapid_key": {
-            "description": "Used for Push Streaming API. Returned with [POST /api/v1/apps](https://docs.joinmastodon.org/methods/apps/#create). Equivalent to [WebPushSubscription#server_key](https://docs.joinmastodon.org/entities/WebPushSubscription/#server_key) and [Instance#vapid_public_key](https://docs.joinmastodon.org/entities/Instance/#vapid_public_key)",
-            "deprecated": true,
-            "type": "string"
-          },
           "website": {
             "description": "The website associated with the application.",
             "type": [
@@ -35165,8 +35160,7 @@
           "name",
           "redirect_uri",
           "redirect_uris",
-          "scopes",
-          "vapid_key"
+          "scopes"
         ],
         "externalDocs": {
           "url": "https://docs.joinmastodon.org/entities/Application/#attributes",
@@ -35225,11 +35219,6 @@
             "description": "The scopes for the application. This is the registered `scopes` string split on whitespace.",
             "$ref": "#/components/schemas/OAuthScopes"
           },
-          "vapid_key": {
-            "description": "Used for Push Streaming API. Returned with [POST /api/v1/apps](https://docs.joinmastodon.org/methods/apps/#create). Equivalent to [WebPushSubscription#server_key](https://docs.joinmastodon.org/entities/WebPushSubscription/#server_key) and [Instance#vapid_public_key](https://docs.joinmastodon.org/entities/Instance/#vapid_public_key)",
-            "deprecated": true,
-            "type": "string"
-          },
           "client_secret_expires_at": {
             "description": "When the client secret key will expire. Presently this always returns `0` indicating that OAuth Clients do not expire.",
             "type": [
@@ -35253,8 +35242,7 @@
           "name",
           "redirect_uri",
           "redirect_uris",
-          "scopes",
-          "vapid_key"
+          "scopes"
         ],
         "externalDocs": {
           "url": "https://docs.joinmastodon.org/entities/Application/#attributes",
