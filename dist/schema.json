@@ -3,7 +3,7 @@
   "info": {
     "title": "Mastodon API",
     "version": "5.0.0",
-    "description": "Unofficial documentation for the Mastodon API. Generated with [mastodon-openapi](https://github.com/abraham/mastodon-openapi) from [17a9c68](https://github.com/mastodon/documentation/commit/17a9c686632716106009b5b1e3e369d1055aaa03). Targets [supported](https://github.com/mastodon/mastodon/security/policy#supported-versions) Mastodon versions.",
+    "description": "Unofficial documentation for the Mastodon API. Generated with [mastodon-openapi](https://github.com/abraham/mastodon-openapi) from [1fc0e56](https://github.com/mastodon/documentation/commit/1fc0e56ce0d53fcfc12cd3e6833dd28f16fa2c4b). Targets [supported](https://github.com/mastodon/mastodon/security/policy#supported-versions) Mastodon versions.",
     "contact": {
       "name": "Abraham Williams",
       "email": "hi@abrah.am"
