@@ -1,6 +1,6 @@
 {
   "mastodonDocsCommit": "1fc0e56ce0d53fcfc12cd3e6833dd28f16fa2c4b",
-  "mastodonSecurityCommit": "230877f62396a1fdc0b0f71fa6fd56a0f56e1ef8",
+  "mastodonSecurityCommit": "a86e3ea2f8f4cdaf5c6bb648703fb8b4c7fc8c9d",
   "mastodonVersion": "5.0.0",
   "blockedFiles": ["methods/notifications_alpha.md"],
   "overridesRepository": "https://github.com/abraham/documentation",
