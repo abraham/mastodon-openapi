@@ -39,17 +39,12 @@ describe('CredentialApplication Properties Integration', () => {
     expect(credentialAppSchema?.required).toContain('client_id');
     expect(credentialAppSchema?.required).toContain('client_secret');
 
-    // Test actually added property - this should be nullable
     const clientSecretExpiresAtProperty =
       credentialAppSchema!.properties!.client_secret_expires_at;
     expect(clientSecretExpiresAtProperty).toBeDefined();
 
-    // This was actually added in 4.3.0, so it should be nullable
-    expect(clientSecretExpiresAtProperty.type).toEqual(['integer', 'null']);
-
-    // Should not be required since it's nullable
-    expect(credentialAppSchema?.required).not.toContain(
-      'client_secret_expires_at'
-    );
+    // Added in 4.4.0, which is older than the minimum supported version, so not nullable
+    expect(clientSecretExpiresAtProperty.type).toBe('integer');
+    expect(credentialAppSchema?.required).toContain('client_secret_expires_at');
   });
 });
