@@ -33111,6 +33111,13 @@
             "description": "An extra attribute that contains source values to be used with API methods that [verify credentials](https://docs.joinmastodon.org/methods/accounts/#verify_credentials) and [update credentials](https://docs.joinmastodon.org/methods/accounts/#update_credentials).",
             "type": "object",
             "properties": {
+              "attribution_domains": {
+                "description": "Domains of websites allowed to credit the account.",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
               "fields": {
                 "description": "Metadata about the account.",
                 "type": "array",
@@ -33138,16 +33145,6 @@
               "sensitive": {
                 "description": "Whether new statuses should be marked sensitive by default.",
                 "type": "boolean"
-              },
-              "attribution_domains": {
-                "description": "Domains of websites allowed to credit the account.",
-                "type": [
-                  "array",
-                  "null"
-                ],
-                "items": {
-                  "type": "string"
-                }
               },
               "discoverable": {
                 "description": "Whether the account has opted into discovery features such as the profile directory.",
@@ -33188,6 +33185,7 @@
               }
             },
             "required": [
+              "attribution_domains",
               "fields",
               "follow_requests_count",
               "indexable",
@@ -35194,6 +35192,10 @@
             "description": "Client secret key, to be used for obtaining OAuth tokens.",
             "type": "string"
           },
+          "client_secret_expires_at": {
+            "description": "When the client secret key will expire. Presently this always returns `0` indicating that OAuth Clients do not expire.",
+            "type": "integer"
+          },
           "id": {
             "description": "The numeric ID of the application.",
             "type": "string"
@@ -35219,13 +35221,6 @@
             "description": "The scopes for the application. This is the registered `scopes` string split on whitespace.",
             "$ref": "#/components/schemas/OAuthScopes"
           },
-          "client_secret_expires_at": {
-            "description": "When the client secret key will expire. Presently this always returns `0` indicating that OAuth Clients do not expire.",
-            "type": [
-              "integer",
-              "null"
-            ]
-          },
           "website": {
             "description": "The website associated with the application.",
             "type": [
@@ -35238,6 +35233,7 @@
         "required": [
           "client_id",
           "client_secret",
+          "client_secret_expires_at",
           "id",
           "name",
           "redirect_uri",
@@ -36319,10 +36315,18 @@
                   "max_pinned_statuses"
                 ]
               },
+              "limited_federation": {
+                "description": "Whether federation is limited to explicitly allowed domains.",
+                "type": "boolean"
+              },
               "media_attachments": {
                 "description": "Hints for which attachments will be accepted.",
                 "type": "object",
                 "properties": {
+                  "description_limit": {
+                    "description": "The maximum size of a description, in characters.",
+                    "type": "integer"
+                  },
                   "image_matrix_limit": {
                     "description": "The maximum number of pixels (width times height) for image uploads.",
                     "type": "integer"
@@ -36349,16 +36353,10 @@
                   "video_size_limit": {
                     "description": "The maximum size of any uploaded video, in bytes.",
                     "type": "integer"
-                  },
-                  "description_limit": {
-                    "description": "The maximum size of a description, in characters.",
-                    "type": [
-                      "integer",
-                      "null"
-                    ]
                   }
                 },
                 "required": [
+                  "description_limit",
                   "image_matrix_limit",
                   "image_size_limit",
                   "supported_mime_types",
@@ -36437,10 +36435,7 @@
                 "properties": {
                   "about": {
                     "description": "The URL of the server's about page.",
-                    "type": [
-                      "string",
-                      "null"
-                    ],
+                    "type": "string",
                     "format": "uri"
                   },
                   "privacy_policy": {
@@ -36475,7 +36470,10 @@
                     ],
                     "format": "uri"
                   }
-                }
+                },
+                "required": [
+                  "about"
+                ]
               },
               "collections": {
                 "description": "Limits related to collections.",
@@ -36506,13 +36504,6 @@
                     ]
                   }
                 }
-              },
-              "limited_federation": {
-                "description": "Whether federation is limited to explicitly allowed domains.",
-                "type": [
-                  "boolean",
-                  "null"
-                ]
               },
               "timelines_access": {
                 "description": "Access restrictions on different timelines.",
@@ -36636,6 +36627,7 @@
             },
             "required": [
               "accounts",
+              "limited_federation",
               "media_attachments",
               "polls",
               "statuses",
@@ -39083,16 +39075,14 @@
           },
           "translations": {
             "description": "Available translations for this rule's `text` and `hint`, as a Hash where keys are locale codes and values are hashes with `text` and `hint` keys.",
-            "type": [
-              "object",
-              "null"
-            ]
+            "type": "object"
           }
         },
         "required": [
           "hint",
           "id",
-          "text"
+          "text",
+          "translations"
         ],
         "externalDocs": {
           "url": "https://docs.joinmastodon.org/entities/Rule/#attributes",
@@ -41002,17 +40992,15 @@
           },
           "standard": {
             "description": "If the push messages follow the standardized specifications (RFC8030+RFC8291+RFC8292). Else they follow a legacy version of the specifications (4th draft of RFC8291 and 1st draft of RFC8292).",
-            "type": [
-              "boolean",
-              "null"
-            ]
+            "type": "boolean"
           }
         },
         "required": [
           "alerts",
           "endpoint",
           "id",
-          "server_key"
+          "server_key",
+          "standard"
         ],
         "externalDocs": {
           "url": "https://docs.joinmastodon.org/entities/WebPushSubscription/#attributes",
