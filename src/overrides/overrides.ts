@@ -149,7 +149,7 @@ export function hasVersionConflict(firstSegment: string): boolean {
   return true;
 }
 
-export type RequestBodyOverrideKind = 'status-variants' | 'create-app';
+export type RequestBodyOverrideKind = 'status-variants';
 export type CallbackOverrideKind = 'web-push-notification';
 
 export interface EndpointOverride {
@@ -171,12 +171,6 @@ export const endpointOverrides: EndpointOverride[] = [
     requestBody: 'status-variants',
     reason:
       'Exactly one of status, media_ids or poll is required; expressed as a oneOf the docs cannot state.',
-  },
-  {
-    httpMethod: 'POST',
-    path: '/api/v1/apps',
-    requestBody: 'create-app',
-    reason: 'scopes is a space-separated list rather than an enum.',
   },
   {
     httpMethod: 'GET',

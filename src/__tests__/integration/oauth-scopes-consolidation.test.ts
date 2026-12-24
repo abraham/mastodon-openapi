@@ -3,7 +3,7 @@ import { EntityParser } from '../../parsers/EntityParser';
 import { MethodParser } from '../../parsers/MethodParser';
 
 describe('OAuth Scopes Consolidation', () => {
-  test('should consolidate OAuth scopes for Application and CredentialApplication, and override createApp scopes', () => {
+  test('should consolidate OAuth scopes for Application and CredentialApplication, and keep createApp scopes a string', () => {
     // Parse entities and methods
     const entityParser = new EntityParser();
     const entities = entityParser.parseAllEntities();
@@ -45,7 +45,7 @@ describe('OAuth Scopes Consolidation', () => {
     const credScopesProperty = credentialApplicationSchema.properties?.scopes;
     expect(credScopesProperty?.$ref).toBe('#/components/schemas/OAuthScopes');
 
-    // Check that createApp requestBody uses format scopes (changed behavior)
+    // Check that createApp requestBody keeps scopes as a space-separated string
     const createAppOperation = spec.paths['/api/v1/apps']?.post;
     expect(createAppOperation).toBeDefined();
 
@@ -53,8 +53,34 @@ describe('OAuth Scopes Consolidation', () => {
       'application/json'
     ]?.schema as any;
     expect(requestBodySchema?.properties?.scopes?.type).toBe('string');
-    expect(requestBodySchema?.properties?.scopes?.format).toBe('scopes');
     expect(requestBodySchema?.properties?.scopes?.enum).toBeUndefined();
+  });
+
+  test('should emit the authorize scope query parameter as a space-delimited array', () => {
+    const spec = new OpenAPIGenerator().generateSchema(
+      new EntityParser().parseAllEntities(),
+      new MethodParser().parseAllMethods()
+    );
+
+    const scope = spec.paths['/oauth/authorize']?.get?.parameters?.find(
+      (p) => p.name === 'scope'
+    );
+    expect(scope).toMatchObject({
+      in: 'query',
+      style: 'spaceDelimited',
+      explode: false,
+      schema: {
+        type: 'array',
+        items: { $ref: '#/components/schemas/OAuthScope' },
+        default: ['read'],
+      },
+    });
+
+    const tokenBody = spec.paths['/oauth/token']?.post?.requestBody?.content?.[
+      'application/json'
+    ]?.schema as any;
+    expect(tokenBody.properties.scope.type).toBe('string');
+    expect(tokenBody.properties.scope.format).toBe('scopes');
   });
 
   test('should maintain backwards compatibility for scope descriptions', () => {

@@ -76,7 +76,7 @@ interface OpenAPIProperty {
   discriminator?: OpenAPIDiscriminator;
   const?: string;
   enum?: string[];
-  default?: string;
+  default?: string | string[];
   deprecated?: boolean;
   nullable?: boolean;
   properties?: Record<string, OpenAPIProperty>;
@@ -106,6 +106,8 @@ interface OpenAPIParameter {
   in: string;
   required?: boolean;
   description?: string;
+  style?: string;
+  explode?: boolean;
   schema?: OpenAPIProperty;
 }
 

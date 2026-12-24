@@ -8,6 +8,7 @@ import {
 import { TypeParser } from './TypeParser';
 import { SchemaSorting } from './SchemaSorting';
 import { ComponentEmitter } from './ComponentEmitter';
+import { isSpaceSeparatedScopes } from './ScopeParameters';
 import { requestBodyOverrideFor } from '../overrides/overrides';
 
 /**
@@ -36,6 +37,10 @@ export class RequestBodyEmitter {
 
     for (const param of bodyParams) {
       properties[param.name] = this.typeParser.convertParameterToSchema(param);
+      if (isSpaceSeparatedScopes(param)) {
+        // Non-standard hint that generators can map to a list of OAuthScope
+        properties[param.name].format = 'scopes';
+      }
       if (param.required) {
         required.push(param.name);
       }
@@ -54,11 +59,6 @@ export class RequestBodyEmitter {
       sortedRequired.includes('poll')
     ) {
       return this.statusVariants(sortedProperties, sortedRequired, spec);
-    }
-
-    if (override === 'create-app') {
-      this.applyCreateAppOverride(sortedProperties);
-      return this.jsonBody(title, sortedProperties, sortedRequired);
     }
 
     if (this.isMediaUploadEndpoint(method, path) || hasFileParameters(method)) {
@@ -100,19 +100,6 @@ export class RequestBodyEmitter {
         },
       },
     };
-  }
-
-  private applyCreateAppOverride(
-    sortedProperties: Record<string, OpenAPIProperty>
-  ): void {
-    if (sortedProperties.scopes) {
-      sortedProperties.scopes = {
-        type: 'string',
-        format: 'scopes',
-        description: sortedProperties.scopes.description,
-        default: 'read',
-      };
-    }
   }
 
   private multipartBody(

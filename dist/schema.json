@@ -6121,9 +6121,9 @@
                   },
                   "scopes": {
                     "type": "string",
-                    "format": "scopes",
                     "description": "Space separated list of scopes. If none is provided, defaults to `read`. See [OAuth Scopes] for a list of possible scopes.",
-                    "default": "read"
+                    "default": "read",
+                    "format": "scopes"
                   },
                   "website": {
                     "type": "string",
@@ -20495,10 +20495,17 @@
             "in": "query",
             "description": "List of requested [OAuth scopes], separated by spaces (or by pluses, if using query parameters). Must be a subset of `scopes` declared during app registration. If not provided, defaults to `read`.",
             "schema": {
-              "type": "string",
+              "type": "array",
               "description": "List of requested [OAuth scopes], separated by spaces (or by pluses, if using query parameters). Must be a subset of `scopes` declared during app registration. If not provided, defaults to `read`.",
-              "default": "read"
-            }
+              "items": {
+                "$ref": "#/components/schemas/OAuthScope"
+              },
+              "default": [
+                "read"
+              ]
+            },
+            "style": "spaceDelimited",
+            "explode": false
           },
           {
             "name": "state",
@@ -20837,7 +20844,8 @@
                   "scope": {
                     "type": "string",
                     "description": "When `grant_type` is set to `client_credentials`, the list of requested OAuth scopes, separated by spaces (or pluses, if using query parameters). Must be a subset of the scopes requested at the time the application was created. If omitted, it defaults to `read`. Has no effect when `grant_type` is `authorization_code`.",
-                    "default": "read"
+                    "default": "read",
+                    "format": "scopes"
                   }
                 },
                 "required": [

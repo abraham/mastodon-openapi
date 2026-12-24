@@ -4,6 +4,7 @@ import { ApiParameter } from '../interfaces/ApiParameter';
 import { StreamEventDefinition } from '../interfaces/StreamEvent';
 import {
   OpenAPIOperation,
+  OpenAPIParameter,
   OpenAPIPath,
   OpenAPISpec,
 } from '../interfaces/OpenAPISchema';
@@ -25,6 +26,7 @@ import { ResponseEmitter } from './ResponseEmitter';
 import { RequestBodyEmitter } from './RequestBodyEmitter';
 import { StreamingSchemaEmitter } from './StreamingSchemaEmitter';
 import { CallbackEmitter } from './CallbackEmitter';
+import { isSpaceSeparatedScopes } from './ScopeParameters';
 
 /**
  * Converter for transforming API methods to OpenAPI paths and operations
@@ -220,13 +222,17 @@ class MethodConverter {
         continue;
       }
 
-      operation.parameters.push({
+      const parameter: OpenAPIParameter = {
         name: param.name,
         in: location,
         required: param.required,
         description: param.description,
         schema: this.typeParser.convertParameterToSchema(param),
-      });
+      };
+      if (location === 'query' && isSpaceSeparatedScopes(param)) {
+        this.applySpaceDelimitedScopes(parameter);
+      }
+      operation.parameters.push(parameter);
     }
 
     if (operation.parameters.length > 0) {
@@ -234,6 +240,25 @@ class MethodConverter {
     }
 
     return bodyParams;
+  }
+
+  /**
+   * Query parameters can describe a space-separated list as a typed array.
+   * JSON bodies have no equivalent, so scopes stay a string with `format: scopes` there.
+   */
+  private applySpaceDelimitedScopes(parameter: OpenAPIParameter): void {
+    const { description, default: defaultScopes } = parameter.schema ?? {};
+
+    parameter.style = 'spaceDelimited';
+    parameter.explode = false;
+    parameter.schema = {
+      type: 'array',
+      description,
+      items: { $ref: '#/components/schemas/OAuthScope' },
+    };
+    if (typeof defaultScopes === 'string') {
+      parameter.schema.default = defaultScopes.split(' ');
+    }
   }
 
   private addPathParameters(path: string, operation: OpenAPIOperation): void {
