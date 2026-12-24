@@ -56,7 +56,7 @@ export class RequestBodyEmitter {
       return this.statusVariants(sortedProperties, sortedRequired, spec);
     }
 
-    if (override === 'create-app' && sortedProperties.redirect_uris) {
+    if (override === 'create-app') {
       this.applyCreateAppOverride(sortedProperties);
       return this.jsonBody(title, sortedProperties, sortedRequired);
     }
@@ -105,13 +105,6 @@ export class RequestBodyEmitter {
   private applyCreateAppOverride(
     sortedProperties: Record<string, OpenAPIProperty>
   ): void {
-    // redirect_uris is documented as "string or array"; always emit the array form
-    sortedProperties.redirect_uris = {
-      type: 'array',
-      items: { type: 'string', format: 'uri' },
-      description: sortedProperties.redirect_uris.description,
-    };
-
     if (sortedProperties.scopes) {
       sortedProperties.scopes = {
         type: 'string',

@@ -95,8 +95,6 @@ describe('Create App Method Parameters', () => {
     );
 
     // Convert parameter to schema using TypeParser
-    // Note: This tests the TypeParser in isolation, not the final OpenAPI schema
-    // which gets overridden in MethodConverter for the createApp operation
     const utilityHelpers = new UtilityHelpers();
     const typeParser = new TypeParser(utilityHelpers);
     const schema = typeParser.convertParameterToSchema(redirectUrisParam);
