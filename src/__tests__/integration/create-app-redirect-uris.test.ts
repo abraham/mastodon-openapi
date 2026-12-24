@@ -2,8 +2,8 @@ import { MethodParser } from '../../parsers/MethodParser';
 import { EntityParser } from '../../parsers/EntityParser';
 import { OpenAPIGenerator } from '../../generators/OpenAPIGenerator';
 
-describe('CreateApp redirect_uris override', () => {
-  test('should always output redirect_uris as array of URIs for createApp operation', () => {
+describe('CreateApp redirect_uris', () => {
+  test('should output redirect_uris as a URI or array of URIs for createApp operation', () => {
     const methodParser = new MethodParser();
     const entityParser = new EntityParser();
 
@@ -28,17 +28,13 @@ describe('CreateApp redirect_uris override', () => {
     expect(schema).toBeDefined();
     expect(schema.properties).toBeDefined();
 
-    // Verify redirect_uris is always an array of URIs, not oneOf
     const redirectUrisProperty = schema.properties.redirect_uris;
     expect(redirectUrisProperty).toBeDefined();
-    expect(redirectUrisProperty.type).toBe('array');
-    expect(redirectUrisProperty.items).toEqual({
-      type: 'string',
-      format: 'uri',
-    });
-
-    // Ensure it's NOT using oneOf pattern
-    expect(redirectUrisProperty.oneOf).toBeUndefined();
+    expect(redirectUrisProperty.type).toBeUndefined();
+    expect(redirectUrisProperty.oneOf).toEqual([
+      { type: 'string', format: 'uri' },
+      { type: 'array', items: { type: 'string', format: 'uri' } },
+    ]);
 
     // Verify the description is preserved
     expect(redirectUrisProperty.description).toContain(

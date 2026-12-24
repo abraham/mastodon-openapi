@@ -176,8 +176,7 @@ export const endpointOverrides: EndpointOverride[] = [
     httpMethod: 'POST',
     path: '/api/v1/apps',
     requestBody: 'create-app',
-    reason:
-      'redirect_uris accepts a string or an array, and scopes is a space-separated list rather than an enum.',
+    reason: 'scopes is a space-separated list rather than an enum.',
   },
   {
     httpMethod: 'GET',
