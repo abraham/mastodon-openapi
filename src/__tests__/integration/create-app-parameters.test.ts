@@ -50,13 +50,8 @@ describe('Create App Method Parameters', () => {
     expect(scopes!.required).toBeUndefined(); // Optional
     expect(website!.required).toBeUndefined(); // Optional
 
-    // Verify scopes parameter has OAuth enum values
-    expect(scopes!.schema?.enum).toBeDefined();
-    expect(scopes!.schema!.enum!.length).toBeGreaterThan(40);
-    expect(scopes!.schema!.enum).toContain('read');
-    expect(scopes!.schema!.enum).toContain('write');
-    expect(scopes!.schema!.enum).toContain('profile');
-    expect(scopes!.schema!.enum).toContain('admin:read');
+    // scopes is a space-separated list, so an enum of single scopes would be wrong
+    expect(scopes!.schema?.enum).toBeUndefined();
   });
 
   test('should generate oneOf schema for redirect_uris parameter in TypeParser', () => {

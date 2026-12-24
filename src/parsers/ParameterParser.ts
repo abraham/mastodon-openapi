@@ -2,7 +2,6 @@ import { ApiParameter, ApiProperty } from '../interfaces/ApiParameter';
 import { TextUtils } from './TextUtils';
 import { TypeInference } from './TypeInference';
 import { EntityParsingUtils } from './EntityParsingUtils';
-import { OAuthScopeParser } from './OAuthScopeParser';
 import { MarkdownDocument } from '../document/MarkdownDocument';
 import { stripHtmlComments } from '../document/blocks';
 import { parseDefinitionList } from '../document/definitionList';
@@ -97,21 +96,6 @@ export class ParameterParser {
             param.schema.items.enum = notificationTypes;
             param.enumValues = notificationTypes;
           }
-        }
-      }
-    }
-
-    // Apply special handling for OAuth scope parameters
-    for (const param of parameters) {
-      if (param.name === 'scopes' && param.schema?.type === 'string') {
-        // Parse OAuth scopes and apply as enum values for the scopes parameter
-        const oauthParser = new OAuthScopeParser();
-        const oauthScopes = oauthParser.parseOAuthScopes();
-        const scopeNames = oauthScopes.scopes.map((scope) => scope.name);
-
-        if (scopeNames.length > 0) {
-          param.schema.enum = scopeNames;
-          param.enumValues = scopeNames;
         }
       }
     }

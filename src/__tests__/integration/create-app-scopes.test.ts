@@ -2,8 +2,8 @@ import { MethodParser } from '../../parsers/MethodParser';
 import { EntityParser } from '../../parsers/EntityParser';
 import { OpenAPIGenerator } from '../../generators/OpenAPIGenerator';
 
-describe('CreateApp scopes override', () => {
-  test('should override scopes property to use format scopes without enum for createApp operation', () => {
+describe('CreateApp scopes', () => {
+  test('should output scopes as a string with format scopes and no enum for createApp operation', () => {
     const methodParser = new MethodParser();
     const entityParser = new EntityParser();
 
@@ -28,19 +28,16 @@ describe('CreateApp scopes override', () => {
     expect(schema).toBeDefined();
     expect(schema.properties).toBeDefined();
 
-    // Verify scopes property has the correct format
     const scopesProperty = schema.properties.scopes;
     expect(scopesProperty).toBeDefined();
     expect(scopesProperty.type).toBe('string');
     expect(scopesProperty.format).toBe('scopes');
 
-    // Ensure it does NOT have enum values
+    // An enum of single scopes would reject space-separated lists
     expect(scopesProperty.enum).toBeUndefined();
 
     // Verify the description is preserved
     expect(scopesProperty.description).toContain('scopes');
-
-    // Verify the default value is set to 'read'
     expect(scopesProperty.default).toBe('read');
   });
 });
