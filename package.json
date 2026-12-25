@@ -44,7 +44,7 @@
     "prettier": "3.10.3",
     "ts-jest": "^29.4.15",
     "ts-node": "^10.9.0",
-    "typescript": "^6.0.0"
+    "typescript": "^7.1.2"
   },
   "dependencies": {
     "gray-matter": "^4.0.3"
